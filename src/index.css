@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* surfaces & text (sampled from the reference design) */
+  --color-canvas: #eef0f6;
+  --color-panel: #f7f8fb;
+  --color-line: #e8eaf1;
+  --color-ink: #16171c;
+  --color-muted: #8a8ea0;
+
+  /* brand indigo */
+  --color-brand-50: #f0f1fe;
+  --color-brand-100: #e2e3fd;
+  --color-brand-200: #c8cafb;
+  --color-brand-300: #a4a7f7;
+  --color-brand-400: #7b7ff3;
+  --color-brand-500: #5a5eef;
+  --color-brand-600: #4a4ee2;
+  --color-brand-700: #3c3fc4;
+  --color-brand-800: #31339d;
+
+  --shadow-brand: 0 12px 24px -10px rgb(74 78 226 / 0.6);
+  --shadow-pop: 0 18px 40px -12px rgb(22 23 28 / 0.25);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scrollbar-gutter: stable;
+  }
+  /* the page behind an open modal or drawer stays put */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* thin scrollbars inside panels */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+@media print {
+  .no-print,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
